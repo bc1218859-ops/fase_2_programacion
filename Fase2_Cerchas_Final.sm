@@ -1,0 +1,2599 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?application progid="SMath Solver" version="1.5.0.9678"?>
+<worksheet xmlns="http://smath.info/schemas/worksheet/1.0">
+  <settings ppi="96">
+    <identity>
+      <id>7388f6e4-4ecc-4736-abbb-959c90c03c96</id>
+      <revision>28</revision>
+    </identity>
+    <calculation>
+      <precision>4</precision>
+      <exponentialThreshold>5</exponentialThreshold>
+      <trailingZeros>false</trailingZeros>
+      <significantDigitsMode>false</significantDigitsMode>
+      <mixedNumbers>false</mixedNumbers>
+      <roundingMode>0</roundingMode>
+      <approximateEqualAccuracy>3</approximateEqualAccuracy>
+      <fractions>decimal</fractions>
+    </calculation>
+    <pageModel active="false" viewMode="2" printGrid="false" printAreas="true" simpleEqualsOnly="false" printBackgroundImages="true" hideElementsHighlightings="true">
+      <paper id="1" orientation="Portrait" width="850" height="1100" />
+      <margins left="39" right="39" top="49" bottom="49" />
+      <header alignment="Center" color="#a9a9a9">&amp;[DATE] &amp;[TIME] - &amp;[FILENAME]</header>
+      <footer alignment="Center" color="#a9a9a9">&amp;[PAGENUM] / &amp;[COUNT]</footer>
+      <backgrounds />
+    </pageModel>
+    <dependencies>
+      <assembly name="SMath Core" version="1.75.9678.0" guid="a37cba83-b69c-4c71-9992-55ff666763bd" />
+      <assembly name="MathRegion" version="1.75.9678.0" guid="02f1ab51-215b-466e-a74d-5d8b1cf85e8d" />
+      <assembly name="SpecialFunctions" version="1.75.9678.0" guid="2814e667-4e12-48b1-8d51-194e480eabc5" />
+      <assembly name="TextRegion" version="1.75.9678.0" guid="485d28c5-349a-48b6-93be-12a35a1c1e39" />
+    </dependencies>
+  </settings>
+  <regions type="content">
+    <region left="162" top="9" width="372" height="23" color="#000000" fontSize="10">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="font-weight: bold;">MEMORIA DE CÁLCULO — PATRÓN ORO (FASE 2 ABP)</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="45" width="569" height="218" color="#000000" fontSize="10">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p>Motor Matricial de Análisis de Cerchas Planas Isostáticas (GH = 0)<br /><br />CONVENCIONES Y CRITERIOS DE ACEPTACIÓN:<br />• Unidades: Coordenadas y longitudes en [m]; cargas, reacciones y fuerzas internas en [kN].<br />• Ejes globales: +X hacia la derecha, +Y hacia arriba.<br />• Cargas nodales: Cx positivo a la derecha (+X), Cy negativo hacia abajo (-Y).<br />• Reacciones en apoyos: Positivas en dirección +X y +Y.<br />• Fuerzas internas: (+) Tracción, (-) Compresión, (0) Barra de fuerza cero (|F| ≤ tol).<br />• Contrato cercha.txt: IDs consecutivos 1..j (nudos) y 1..m (barras); ApoyoX, ApoyoY ∈ {0, 1}.<br />• Método de cálculo: Método matricial de equilibrio nodal (A·X = b). Dado que cercha.txt no<br />  incluye propiedades axiales (E, A) y el alcance se limita a cerchas isostáticas (GH = 0),<br />  las reacciones y fuerzas internas dependen únicamente del equilibrio estático.<br />• Tolerancias: tol = 0.001 (longitudes, fuerzas y residuo de equilibrio); tol_det = 10^-12<br />  (criterio de singularidad en det(A), auditado además con residuo nodal y equilibrio global).</p>
+        </content>
+      </text>
+    </region>
+    <region left="27" top="297" width="279" height="23" color="#000000" fontSize="10">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="font-weight: bold;">1. DATOS DE ENTRADA Y TOLERANCIAS</p>
+        </content>
+      </text>
+    </region>
+    <region left="36" top="333" width="475" height="23" color="#ffffff" bgColor="#0080c0" fontSize="10">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="color: #ffffff; background-color: #0080c0;">Nudos (NODOS): [ID_Nudo, X (m), Y (m), Cx (kN), Cy (kN), ApoyoX, ApoyoY]</p>
+        </content>
+      </text>
+    </region>
+    <region left="495" top="333" width="238" height="23" color="#ffffff" bgColor="#0080c0" fontSize="10">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="color: #ffffff; background-color: #0080c0;">Barras (BARRAS): [ID_Barra, N1, N2]</p>
+        </content>
+      </text>
+    </region>
+    <region left="36" top="369" width="190" height="63" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">NODOS</e>
+          <e type="operand">1</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="operand">2</e>
+          <e type="operand">3</e>
+          <e type="operand">4</e>
+          <e type="operand">0</e>
+          <e type="operand">8</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">3</e>
+          <e type="operand">6</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">1</e>
+          <e type="operand">3</e>
+          <e type="operand">7</e>
+          <e type="function" args="23">mat</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="495" top="369" width="129" height="63" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">BARRAS</e>
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="operand">2</e>
+          <e type="operand">2</e>
+          <e type="operand">2</e>
+          <e type="operand">3</e>
+          <e type="operand">3</e>
+          <e type="operand">1</e>
+          <e type="operand">3</e>
+          <e type="operand">3</e>
+          <e type="operand">3</e>
+          <e type="function" args="11">mat</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="216" top="450" width="132" height="33" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">tol_det</e>
+          <e type="operand">10</e>
+          <e type="operand">12</e>
+          <e type="operator" args="1">-</e>
+          <e type="operator" args="2">^</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="459" width="94" height="24" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">tol</e>
+          <e type="operand">0.001</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="495" width="152" height="25" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">j</e>
+          <e type="operand">NODOS</e>
+          <e type="function" args="1">rows</e>
+          <e type="operator" args="2">:</e>
+        </input>
+        <result action="numeric">
+          <e type="operand">3</e>
+        </result>
+      </math>
+    </region>
+    <region left="243" top="495" width="160" height="25" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">m</e>
+          <e type="operand">BARRAS</e>
+          <e type="function" args="1">rows</e>
+          <e type="operator" args="2">:</e>
+        </input>
+        <result action="numeric">
+          <e type="operand">3</e>
+        </result>
+      </math>
+    </region>
+    <region left="27" top="540" width="304" height="23" color="#000000" fontSize="10">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="font-weight: bold;">2. VALIDACIÓN DE DATOS E ISOSTATICIDAD</p>
+        </content>
+      </text>
+    </region>
+    <region left="36" top="576" width="531" height="81" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">err_dim</e>
+          <e type="operand">NODOS</e>
+          <e type="function" args="1">cols</e>
+          <e type="operand">7</e>
+          <e type="operator" args="2">≠</e>
+          <e type="bracket">(</e>
+          <e type="operand">BARRAS</e>
+          <e type="function" args="1">cols</e>
+          <e type="operand">3</e>
+          <e type="operator" args="2">≠</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">|</e>
+          <e type="bracket">(</e>
+          <e type="operand">j</e>
+          <e type="operand">2</e>
+          <e type="operator" args="2">&lt;</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">|</e>
+          <e type="bracket">(</e>
+          <e type="operand">m</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">&lt;</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">|</e>
+          <e type="operand">1</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="666" width="510" height="74" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">CHK_DIM</e>
+          <e type="operand">err_dim</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand" style="string">OK: DIMENSIONES VÁLIDAS (7 y 3 cols; j≥2, m≥1)</e>
+          <e type="operand" style="string">DETENIDO: DIMENSIONES INVÁLIDAS EN NODOS O BARRAS</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="747" width="468" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">CHK_DIM</e>
+        </input>
+        <result action="numeric">
+          <e type="operand" style="string">OK: DIMENSIONES VÁLIDAS (7 y 3 cols; j≥2, m≥1)</e>
+        </result>
+      </math>
+    </region>
+    <region left="36" top="792" width="229" height="190" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">err_id</e>
+          <e type="operand">c</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">err_dim</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">i</e>
+          <e type="operand">1</e>
+          <e type="operand">j</e>
+          <e type="function" args="2">range</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">i</e>
+          <e type="operator" args="2">≠</e>
+          <e type="operand">c</e>
+          <e type="operand">c</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="function" args="3">for</e>
+          <e type="operand">c</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">:</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">c</e>
+          <e type="operand">3</e>
+          <e type="operand">1</e>
+          <e type="function" args="5">line</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="990" width="414" height="74" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">CHK_ID</e>
+          <e type="operand">err_id</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand" style="string">OK: IDs DE NUDOS CONSECUTIVOS (1..j)</e>
+          <e type="operand" style="string">DETENIDO: IDs DE NUDOS NO CONSECUTIVOS</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="1071" width="380" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">CHK_ID</e>
+        </input>
+        <result action="numeric">
+          <e type="operand" style="string">OK: IDs DE NUDOS CONSECUTIVOS (1..j)</e>
+        </result>
+      </math>
+    </region>
+    <region left="36" top="1116" width="273" height="190" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">err_id_bar</e>
+          <e type="operand">c</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">err_dim</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">k</e>
+          <e type="operand">1</e>
+          <e type="operand">m</e>
+          <e type="function" args="2">range</e>
+          <e type="operand">BARRAS</e>
+          <e type="operand">k</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">k</e>
+          <e type="operator" args="2">≠</e>
+          <e type="operand">c</e>
+          <e type="operand">c</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="function" args="3">for</e>
+          <e type="operand">c</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">:</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">c</e>
+          <e type="operand">3</e>
+          <e type="operand">1</e>
+          <e type="function" args="5">line</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="1314" width="454" height="74" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">CHK_ID_BAR</e>
+          <e type="operand">err_id_bar</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand" style="string">OK: IDs DE BARRAS CONSECUTIVOS (1..m)</e>
+          <e type="operand" style="string">DETENIDO: IDs DE BARRAS NO CONSECUTIVOS</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="1395" width="420" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">CHK_ID_BAR</e>
+        </input>
+        <result action="numeric">
+          <e type="operand" style="string">OK: IDs DE BARRAS CONSECUTIVOS (1..m)</e>
+        </result>
+      </math>
+    </region>
+    <region left="36" top="1440" width="463" height="243" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">err_apoyos</e>
+          <e type="operand">c</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">err_dim</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">i</e>
+          <e type="operand">1</e>
+          <e type="operand">j</e>
+          <e type="function" args="2">range</e>
+          <e type="operand">ax</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i</e>
+          <e type="operand">6</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">ay</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i</e>
+          <e type="operand">7</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">ax</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≠</e>
+          <e type="bracket">(</e>
+          <e type="operand">ax</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≠</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">&amp;</e>
+          <e type="bracket">(</e>
+          <e type="operand">ay</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≠</e>
+          <e type="bracket">(</e>
+          <e type="operand">ay</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≠</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">&amp;</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">|</e>
+          <e type="operand">c</e>
+          <e type="operand">c</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">3</e>
+          <e type="operand">1</e>
+          <e type="function" args="5">line</e>
+          <e type="function" args="3">for</e>
+          <e type="operand">c</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">:</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">c</e>
+          <e type="operand">3</e>
+          <e type="operand">1</e>
+          <e type="function" args="5">line</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="1692" width="406" height="74" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">CHK_APOYOS</e>
+          <e type="operand">err_apoyos</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand" style="string">OK: APOYOS VÁLIDOS (0 o 1)</e>
+          <e type="operand" style="string">DETENIDO: APOYO DISTINTO DE 0 O 1</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="1773" width="332" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">CHK_APOYOS</e>
+        </input>
+        <result action="numeric">
+          <e type="operand" style="string">OK: APOYOS VÁLIDOS (0 o 1)</e>
+        </result>
+      </math>
+    </region>
+    <region left="36" top="1818" width="460" height="383" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">err_nodos</e>
+          <e type="operand">c</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">err_dim</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">k</e>
+          <e type="operand">1</e>
+          <e type="operand">m</e>
+          <e type="function" args="2">range</e>
+          <e type="operand">n1</e>
+          <e type="operand">BARRAS</e>
+          <e type="operand">k</e>
+          <e type="operand">2</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">n2</e>
+          <e type="operand">BARRAS</e>
+          <e type="operand">k</e>
+          <e type="operand">3</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">n1</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">&lt;</e>
+          <e type="bracket">(</e>
+          <e type="operand">n1</e>
+          <e type="operand">j</e>
+          <e type="operator" args="2">&gt;</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">|</e>
+          <e type="bracket">(</e>
+          <e type="operand">n1</e>
+          <e type="operand">n1</e>
+          <e type="operand">0</e>
+          <e type="function" args="2">round</e>
+          <e type="operator" args="2">≠</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">|</e>
+          <e type="operand">c</e>
+          <e type="operand">c</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">n2</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">&lt;</e>
+          <e type="bracket">(</e>
+          <e type="operand">n2</e>
+          <e type="operand">j</e>
+          <e type="operator" args="2">&gt;</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">|</e>
+          <e type="bracket">(</e>
+          <e type="operand">n2</e>
+          <e type="operand">n2</e>
+          <e type="operand">0</e>
+          <e type="function" args="2">round</e>
+          <e type="operator" args="2">≠</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">|</e>
+          <e type="operand">c</e>
+          <e type="operand">c</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">n1</e>
+          <e type="operand">n2</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">c</e>
+          <e type="operand">c</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">5</e>
+          <e type="operand">1</e>
+          <e type="function" args="7">line</e>
+          <e type="function" args="3">for</e>
+          <e type="operand">c</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">:</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">c</e>
+          <e type="operand">3</e>
+          <e type="operand">1</e>
+          <e type="function" args="5">line</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="2160" width="478" height="74" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">CHK_NODOS</e>
+          <e type="operand">err_nodos</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand" style="string">OK: NUDOS EXISTENTES Y ENTEROS (N1 ≠ N2)</e>
+          <e type="operand" style="string">DETENIDO: NUDO INEXISTENTE, DECIMAL O N1=N2</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="2241" width="436" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">CHK_NODOS</e>
+        </input>
+        <result action="numeric">
+          <e type="operand" style="string">OK: NUDOS EXISTENTES Y ENTEROS (N1 ≠ N2)</e>
+        </result>
+      </math>
+    </region>
+    <region left="36" top="2286" width="363" height="295" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">err_coord</e>
+          <e type="operand">c</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">err_dim</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">i1</e>
+          <e type="operand">1</e>
+          <e type="operand">j</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="function" args="2">range</e>
+          <e type="operand">i2</e>
+          <e type="operand">i1</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">+</e>
+          <e type="bracket">(</e>
+          <e type="operand">j</e>
+          <e type="function" args="2">range</e>
+          <e type="operand">dx</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i2</e>
+          <e type="operand">2</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i1</e>
+          <e type="operand">2</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">-</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">dy</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i2</e>
+          <e type="operand">3</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i1</e>
+          <e type="operand">3</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">-</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">d</e>
+          <e type="operand">dx</e>
+          <e type="operand">2</e>
+          <e type="operator" args="2">^</e>
+          <e type="operand">dy</e>
+          <e type="operand">2</e>
+          <e type="operator" args="2">^</e>
+          <e type="operator" args="2">+</e>
+          <e type="bracket">(</e>
+          <e type="function" args="1">sqrt</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">d</e>
+          <e type="operand">tol</e>
+          <e type="operator" args="2">≤</e>
+          <e type="operand">c</e>
+          <e type="operand">c</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">4</e>
+          <e type="operand">1</e>
+          <e type="function" args="6">line</e>
+          <e type="function" args="3">for</e>
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">line</e>
+          <e type="function" args="3">for</e>
+          <e type="operand">c</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">:</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">c</e>
+          <e type="operand">3</e>
+          <e type="operand">1</e>
+          <e type="function" args="5">line</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="2628" width="470" height="74" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">CHK_COORD</e>
+          <e type="operand">err_coord</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand" style="string">OK: SIN NUDOS SUPERPUESTOS</e>
+          <e type="operand" style="string">DETENIDO: NUDOS CON COORDENADAS DUPLICADAS</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="2709" width="324" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">CHK_COORD</e>
+        </input>
+        <result action="numeric">
+          <e type="operand" style="string">OK: SIN NUDOS SUPERPUESTOS</e>
+        </result>
+      </math>
+    </region>
+    <region left="36" top="2754" width="345" height="326" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">err_long</e>
+          <e type="operand">c</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">err_dim</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="bracket">(</e>
+          <e type="operand">err_nodos</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">&amp;</e>
+          <e type="operand">k</e>
+          <e type="operand">1</e>
+          <e type="operand">m</e>
+          <e type="function" args="2">range</e>
+          <e type="operand">n1</e>
+          <e type="operand">BARRAS</e>
+          <e type="operand">k</e>
+          <e type="operand">2</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">n2</e>
+          <e type="operand">BARRAS</e>
+          <e type="operand">k</e>
+          <e type="operand">3</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">dx</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">n2</e>
+          <e type="operand">2</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">n1</e>
+          <e type="operand">2</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">-</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">dy</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">n2</e>
+          <e type="operand">3</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">n1</e>
+          <e type="operand">3</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">-</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">Lk</e>
+          <e type="operand">dx</e>
+          <e type="operand">2</e>
+          <e type="operator" args="2">^</e>
+          <e type="operand">dy</e>
+          <e type="operand">2</e>
+          <e type="operator" args="2">^</e>
+          <e type="operator" args="2">+</e>
+          <e type="bracket">(</e>
+          <e type="function" args="1">sqrt</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">Lk</e>
+          <e type="operand">tol</e>
+          <e type="operator" args="2">≤</e>
+          <e type="operand">c</e>
+          <e type="operand">c</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">6</e>
+          <e type="operand">1</e>
+          <e type="function" args="8">line</e>
+          <e type="function" args="3">for</e>
+          <e type="operand">c</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">:</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">c</e>
+          <e type="operand">3</e>
+          <e type="operand">1</e>
+          <e type="function" args="5">line</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="3096" width="510" height="74" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">CHK_LONG</e>
+          <e type="operand">err_long</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand" style="string">OK: LONGITUDES VÁLIDAS (L &gt; tol)</e>
+          <e type="operand" style="string">DETENIDO: BARRA DE LONGITUD CERO O NUDO INVÁLIDO</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="3177" width="364" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">CHK_LONG</e>
+        </input>
+        <result action="numeric">
+          <e type="operand" style="string">OK: LONGITUDES VÁLIDAS (L &gt; tol)</e>
+        </result>
+      </math>
+    </region>
+    <region left="36" top="3222" width="513" height="373" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">err_dup</e>
+          <e type="operand">c</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">err_dim</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">m</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">&gt;</e>
+          <e type="operand">k1</e>
+          <e type="operand">1</e>
+          <e type="operand">m</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">-</e>
+          <e type="bracket">(</e>
+          <e type="function" args="2">range</e>
+          <e type="operand">a1</e>
+          <e type="operand">BARRAS</e>
+          <e type="operand">k1</e>
+          <e type="operand">2</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">a2</e>
+          <e type="operand">BARRAS</e>
+          <e type="operand">k1</e>
+          <e type="operand">3</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">k2</e>
+          <e type="operand">k1</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">+</e>
+          <e type="bracket">(</e>
+          <e type="operand">m</e>
+          <e type="function" args="2">range</e>
+          <e type="operand">b1</e>
+          <e type="operand">BARRAS</e>
+          <e type="operand">k2</e>
+          <e type="operand">2</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">b2</e>
+          <e type="operand">BARRAS</e>
+          <e type="operand">k2</e>
+          <e type="operand">3</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">a1</e>
+          <e type="operand">b1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="bracket">(</e>
+          <e type="operand">a2</e>
+          <e type="operand">b2</e>
+          <e type="operator" args="2">≡</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">&amp;</e>
+          <e type="bracket">(</e>
+          <e type="operand">a1</e>
+          <e type="operand">b2</e>
+          <e type="operator" args="2">≡</e>
+          <e type="bracket">(</e>
+          <e type="operand">a2</e>
+          <e type="operand">b1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">&amp;</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">|</e>
+          <e type="operand">c</e>
+          <e type="operand">c</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">3</e>
+          <e type="operand">1</e>
+          <e type="function" args="5">line</e>
+          <e type="function" args="3">for</e>
+          <e type="operand">3</e>
+          <e type="operand">1</e>
+          <e type="function" args="5">line</e>
+          <e type="function" args="3">for</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">c</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">:</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">c</e>
+          <e type="operand">3</e>
+          <e type="operand">1</e>
+          <e type="function" args="5">line</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="3591" width="486" height="74" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">CHK_DUP</e>
+          <e type="operand">err_dup</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand" style="string">OK: SIN BARRAS DUPLICADAS</e>
+          <e type="operand" style="string">DETENIDO: BARRA DUPLICADA O DIMENSIÓN INVÁLIDA</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="3672" width="300" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">CHK_DUP</e>
+        </input>
+        <result action="numeric">
+          <e type="operand" style="string">OK: SIN BARRAS DUPLICADAS</e>
+        </result>
+      </math>
+    </region>
+    <region left="36" top="3717" width="290" height="142" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">r</e>
+          <e type="operand">err_dim</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="bracket">(</e>
+          <e type="operand">err_apoyos</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">&amp;</e>
+          <e type="operand">s</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">i</e>
+          <e type="operand">1</e>
+          <e type="operand">j</e>
+          <e type="function" args="2">range</e>
+          <e type="operand">s</e>
+          <e type="operand">s</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i</e>
+          <e type="operand">6</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i</e>
+          <e type="operand">7</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+          <e type="function" args="3">for</e>
+          <e type="operand">s</e>
+          <e type="operand">3</e>
+          <e type="operand">1</e>
+          <e type="function" args="5">line</e>
+          <e type="operand" style="string">DETENIDO</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="450" top="3762" width="44" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">r</e>
+        </input>
+        <result action="numeric">
+          <e type="operand">3</e>
+        </result>
+      </math>
+    </region>
+    <region left="36" top="3897" width="298" height="76" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">GH</e>
+          <e type="operand">err_dim</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="bracket">(</e>
+          <e type="operand">err_apoyos</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">&amp;</e>
+          <e type="operand">m</e>
+          <e type="operand">r</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">2</e>
+          <e type="operand">j</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">-</e>
+          <e type="operand" style="string">DETENIDO</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="450" top="3915" width="52" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">GH</e>
+        </input>
+        <result action="numeric">
+          <e type="operand">0</e>
+        </result>
+      </math>
+    </region>
+    <region left="36" top="3987" width="322" height="126" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">err_r</e>
+          <e type="operand">err_dim</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="bracket">(</e>
+          <e type="operand">err_apoyos</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">&amp;</e>
+          <e type="operand">r</e>
+          <e type="operand">3</e>
+          <e type="operator" args="2">≥</e>
+          <e type="operand">0</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="4104" width="422" height="126" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">CHK_R</e>
+          <e type="operand">err_dim</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="bracket">(</e>
+          <e type="operand">err_apoyos</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">&amp;</e>
+          <e type="operand">r</e>
+          <e type="operand">3</e>
+          <e type="operator" args="2">≥</e>
+          <e type="operand" style="string">OK: REACCIONES MÍNIMAS (r ≥ 3)</e>
+          <e type="operand" style="string">DETENIDO: APOYOS INSUFICIENTES (r &lt; 3)</e>
+          <e type="function" args="3">if</e>
+          <e type="operand" style="string">DETENIDO: REVISAR DIMENSIONES O APOYOS</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="4248" width="324" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">CHK_R</e>
+        </input>
+        <result action="numeric">
+          <e type="operand" style="string">OK: REACCIONES MÍNIMAS (r ≥ 3)</e>
+        </result>
+      </math>
+    </region>
+    <region left="36" top="4293" width="339" height="126" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">err_iso</e>
+          <e type="operand">err_dim</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="bracket">(</e>
+          <e type="operand">err_apoyos</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">&amp;</e>
+          <e type="operand">GH</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">0</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="4401" width="486" height="176" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">CHK_ISO</e>
+          <e type="operand">err_dim</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="bracket">(</e>
+          <e type="operand">err_apoyos</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">&amp;</e>
+          <e type="operand">GH</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand" style="string">OK: CERCHA ISOSTÁTICA (GH = 0)</e>
+          <e type="operand">GH</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">&lt;</e>
+          <e type="operand" style="string">DETENIDO: HIPOSTÁTICA O MECANISMO (GH &lt; 0)</e>
+          <e type="operand" style="string">DETENIDO: HIPERESTÁTICA (GH &gt; 0)</e>
+          <e type="function" args="3">if</e>
+          <e type="function" args="3">if</e>
+          <e type="operand" style="string">DETENIDO: REVISAR DIMENSIONES O APOYOS</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="4590" width="340" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">CHK_ISO</e>
+        </input>
+        <result action="numeric">
+          <e type="operand" style="string">OK: CERCHA ISOSTÁTICA (GH = 0)</e>
+        </result>
+      </math>
+    </region>
+    <region left="36" top="4635" width="497" height="24" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">err_top</e>
+          <e type="operand">err_dim</e>
+          <e type="operand">err_id</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">err_id_bar</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">err_apoyos</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">err_nodos</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="4671" width="449" height="24" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">err_est</e>
+          <e type="operand">err_coord</e>
+          <e type="operand">err_long</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">err_dup</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">err_r</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">err_iso</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="4707" width="272" height="76" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">VALIDO</e>
+          <e type="operand">err_top</e>
+          <e type="operand">err_est</e>
+          <e type="operator" args="2">+</e>
+          <e type="bracket">(</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">1</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="360" top="4725" width="84" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">VALIDO</e>
+        </input>
+        <result action="numeric">
+          <e type="operand">1</e>
+        </result>
+      </math>
+    </region>
+    <region left="36" top="4788" width="438" height="74" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">CHK_VALIDO</e>
+          <e type="operand">VALIDO</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand" style="string">OK: DATOS VÁLIDOS — CONTINUAR CÁLCULO</e>
+          <e type="operand" style="string">DETENIDO: CORREGIR ERRORES DE ENTRADA</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="4869" width="420" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">CHK_VALIDO</e>
+        </input>
+        <result action="numeric">
+          <e type="operand" style="string">OK: DATOS VÁLIDOS — CONTINUAR CÁLCULO</e>
+        </result>
+      </math>
+    </region>
+    <region left="27" top="4923" width="348" height="23" color="#000000" fontSize="10">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="font-weight: bold;">3. GEOMETRÍA Y MATRICES DEL SISTEMA (A·X = b)</p>
+        </content>
+      </text>
+    </region>
+    <region left="36" top="4959" width="304" height="382" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">GEOM</e>
+          <e type="operand">VALIDO</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">G</e>
+          <e type="operand">m</e>
+          <e type="operand">4</e>
+          <e type="function" args="2">matrix</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">k</e>
+          <e type="operand">1</e>
+          <e type="operand">m</e>
+          <e type="function" args="2">range</e>
+          <e type="operand">n1</e>
+          <e type="operand">BARRAS</e>
+          <e type="operand">k</e>
+          <e type="operand">2</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">n2</e>
+          <e type="operand">BARRAS</e>
+          <e type="operand">k</e>
+          <e type="operand">3</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">dx</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">n2</e>
+          <e type="operand">2</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">n1</e>
+          <e type="operand">2</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">-</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">dy</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">n2</e>
+          <e type="operand">3</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">n1</e>
+          <e type="operand">3</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">-</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">Lk</e>
+          <e type="operand">dx</e>
+          <e type="operand">2</e>
+          <e type="operator" args="2">^</e>
+          <e type="operand">dy</e>
+          <e type="operand">2</e>
+          <e type="operator" args="2">^</e>
+          <e type="operator" args="2">+</e>
+          <e type="bracket">(</e>
+          <e type="function" args="1">sqrt</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">G</e>
+          <e type="operand">k</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">BARRAS</e>
+          <e type="operand">k</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">G</e>
+          <e type="operand">k</e>
+          <e type="operand">2</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">Lk</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">G</e>
+          <e type="operand">k</e>
+          <e type="operand">3</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">dx</e>
+          <e type="operand">Lk</e>
+          <e type="operator" args="2">/</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">G</e>
+          <e type="operand">k</e>
+          <e type="operand">4</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">dy</e>
+          <e type="operand">Lk</e>
+          <e type="operator" args="2">/</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">9</e>
+          <e type="operand">1</e>
+          <e type="function" args="11">line</e>
+          <e type="function" args="3">for</e>
+          <e type="operand">G</e>
+          <e type="operand">3</e>
+          <e type="operand">1</e>
+          <e type="function" args="5">line</e>
+          <e type="operand" style="string">DETENIDO</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="405" top="4968" width="241" height="23" color="#ffffff" bgColor="#0080c0" fontSize="10">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="color: #ffffff; background-color: #0080c0;">GEOM: [ID_Barra, L (m), cos θ, sen θ]</p>
+        </content>
+      </text>
+    </region>
+    <region left="405" top="5004" width="170" height="63" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">GEOM</e>
+        </input>
+        <result action="numeric">
+          <e type="operand">1</e>
+          <e type="operand">5</e>
+          <e type="operand">0.6</e>
+          <e type="operand">0.8</e>
+          <e type="operand">2</e>
+          <e type="operand">5</e>
+          <e type="operand">0.6</e>
+          <e type="operand">0.8</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">3</e>
+          <e type="operand">6</e>
+          <e type="operand">1</e>
+          <e type="operand">0</e>
+          <e type="operand">3</e>
+          <e type="operand">4</e>
+          <e type="function" args="14">mat</e>
+        </result>
+      </math>
+    </region>
+    <region left="36" top="5373" width="361" height="23" color="#000000" fontSize="10">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="font-weight: bold;">3.1 Matriz de equilibrio nodal (A) y vector de cargas (b)</p>
+        </content>
+      </text>
+    </region>
+    <region left="36" top="5409" width="219" height="588" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">A</e>
+          <e type="operand">VALIDO</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">M</e>
+          <e type="operand">2</e>
+          <e type="operand">j</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">2</e>
+          <e type="operand">j</e>
+          <e type="operator" args="2">*</e>
+          <e type="function" args="2">matrix</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">k</e>
+          <e type="operand">1</e>
+          <e type="operand">m</e>
+          <e type="function" args="2">range</e>
+          <e type="operand">n1</e>
+          <e type="operand">BARRAS</e>
+          <e type="operand">k</e>
+          <e type="operand">2</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">n2</e>
+          <e type="operand">BARRAS</e>
+          <e type="operand">k</e>
+          <e type="operand">3</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">cx</e>
+          <e type="operand">GEOM</e>
+          <e type="operand">k</e>
+          <e type="operand">3</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">cy</e>
+          <e type="operand">GEOM</e>
+          <e type="operand">k</e>
+          <e type="operand">4</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">M</e>
+          <e type="operand">2</e>
+          <e type="operand">n1</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">-</e>
+          <e type="operand">k</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">cx</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">M</e>
+          <e type="operand">2</e>
+          <e type="operand">n1</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">k</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">cy</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">M</e>
+          <e type="operand">2</e>
+          <e type="operand">n2</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">-</e>
+          <e type="operand">k</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">cx</e>
+          <e type="operator" args="1">-</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">M</e>
+          <e type="operand">2</e>
+          <e type="operand">n2</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">k</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">cy</e>
+          <e type="operator" args="1">-</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">8</e>
+          <e type="operand">1</e>
+          <e type="function" args="10">line</e>
+          <e type="function" args="3">for</e>
+          <e type="operand">col</e>
+          <e type="operand">m</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">i</e>
+          <e type="operand">1</e>
+          <e type="operand">j</e>
+          <e type="function" args="2">range</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i</e>
+          <e type="operand">6</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">col</e>
+          <e type="operand">col</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">M</e>
+          <e type="operand">2</e>
+          <e type="operand">i</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">-</e>
+          <e type="operand">col</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">2</e>
+          <e type="operand">1</e>
+          <e type="function" args="4">line</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i</e>
+          <e type="operand">7</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">col</e>
+          <e type="operand">col</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">M</e>
+          <e type="operand">2</e>
+          <e type="operand">i</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">col</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">2</e>
+          <e type="operand">1</e>
+          <e type="function" args="4">line</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">2</e>
+          <e type="operand">1</e>
+          <e type="function" args="4">line</e>
+          <e type="function" args="3">for</e>
+          <e type="operand">M</e>
+          <e type="operand">5</e>
+          <e type="operand">1</e>
+          <e type="function" args="7">line</e>
+          <e type="operand" style="string">DETENIDO</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="378" top="5436" width="199" height="118" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">A</e>
+        </input>
+        <result action="numeric">
+          <e type="operand">0.6</e>
+          <e type="operand">0</e>
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">0.8</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">1</e>
+          <e type="operand">0</e>
+          <e type="operand">0.6</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">0.6</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">0.8</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">0.8</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">0.6</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">1</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">0.8</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">1</e>
+          <e type="operand">6</e>
+          <e type="operand">6</e>
+          <e type="function" args="38">mat</e>
+        </result>
+      </math>
+    </region>
+    <region left="36" top="6030" width="248" height="170" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">b</e>
+          <e type="operand">VALIDO</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">V</e>
+          <e type="operand">2</e>
+          <e type="operand">j</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">1</e>
+          <e type="function" args="2">matrix</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">i</e>
+          <e type="operand">1</e>
+          <e type="operand">j</e>
+          <e type="function" args="2">range</e>
+          <e type="operand">V</e>
+          <e type="operand">2</e>
+          <e type="operand">i</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">-</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i</e>
+          <e type="operand">4</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="1">-</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">V</e>
+          <e type="operand">2</e>
+          <e type="operand">i</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i</e>
+          <e type="operand">5</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="1">-</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">2</e>
+          <e type="operand">1</e>
+          <e type="function" args="4">line</e>
+          <e type="function" args="3">for</e>
+          <e type="operand">V</e>
+          <e type="operand">3</e>
+          <e type="operand">1</e>
+          <e type="function" args="5">line</e>
+          <e type="operand" style="string">DETENIDO</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="378" top="6048" width="59" height="118" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">b</e>
+        </input>
+        <result action="numeric">
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">8</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">6</e>
+          <e type="operand">1</e>
+          <e type="function" args="8">mat</e>
+        </result>
+      </math>
+    </region>
+    <region left="27" top="6237" width="298" height="23" color="#000000" fontSize="10">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="font-weight: bold;">4. ESTABILIDAD Y SOLUCIÓN DEL SISTEMA</p>
+        </content>
+      </text>
+    </region>
+    <region left="36" top="6273" width="162" height="76" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">detA</e>
+          <e type="operand">VALIDO</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">A</e>
+          <e type="function" args="1">det</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="279" top="6291" width="105" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">detA</e>
+        </input>
+        <result action="numeric">
+          <e type="operand">0.96</e>
+          <e type="operator" args="1">-</e>
+        </result>
+      </math>
+    </region>
+    <region left="36" top="6363" width="340" height="78" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">ESTABLE</e>
+          <e type="operand">VALIDO</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="bracket">(</e>
+          <e type="operand">detA</e>
+          <e type="function" args="1">abs</e>
+          <e type="operand">tol_det</e>
+          <e type="operator" args="2">&gt;</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">&amp;</e>
+          <e type="operand">1</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="423" top="6381" width="92" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">ESTABLE</e>
+        </input>
+        <result action="numeric">
+          <e type="operand">1</e>
+        </result>
+      </math>
+    </region>
+    <region left="36" top="6453" width="406" height="124" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">CHK_ESTAB</e>
+          <e type="operand">VALIDO</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">ESTABLE</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand" style="string">OK: ESTABLE GEOMÉTRICAMENTE</e>
+          <e type="operand" style="string">DETENIDO: INESTABLE O MECANISMO</e>
+          <e type="function" args="3">if</e>
+          <e type="operand" style="string">DETENIDO: REVISAR DATOS DE ENTRADA</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="6579" width="332" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">CHK_ESTAB</e>
+        </input>
+        <result action="numeric">
+          <e type="operand" style="string">OK: ESTABLE GEOMÉTRICAMENTE</e>
+        </result>
+      </math>
+    </region>
+    <region left="36" top="6624" width="146" height="83" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">X</e>
+          <e type="operand">ESTABLE</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">A</e>
+          <e type="operand">1</e>
+          <e type="operator" args="1">-</e>
+          <e type="operator" args="2">^</e>
+          <e type="operand">b</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand" style="string">DETENIDO</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="279" top="6633" width="72" height="118" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">X</e>
+        </input>
+        <result action="numeric">
+          <e type="operand">5</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">5</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand">3</e>
+          <e type="operand">0</e>
+          <e type="operand">4</e>
+          <e type="operand">4</e>
+          <e type="operand">6</e>
+          <e type="operand">1</e>
+          <e type="function" args="8">mat</e>
+        </result>
+      </math>
+    </region>
+    <region left="27" top="6777" width="247" height="23" color="#000000" fontSize="10">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="font-weight: bold;">5. FUERZAS INTERNAS EN BARRAS</p>
+        </content>
+      </text>
+    </region>
+    <region left="36" top="6813" width="309" height="415" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">FUERZAS</e>
+          <e type="operand">ESTABLE</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">T</e>
+          <e type="operand">m</e>
+          <e type="operand">5</e>
+          <e type="function" args="2">matrix</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">k</e>
+          <e type="operand">1</e>
+          <e type="operand">m</e>
+          <e type="function" args="2">range</e>
+          <e type="operand">Fk</e>
+          <e type="operand">X</e>
+          <e type="operand">k</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">T</e>
+          <e type="operand">k</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">BARRAS</e>
+          <e type="operand">k</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">T</e>
+          <e type="operand">k</e>
+          <e type="operand">2</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">BARRAS</e>
+          <e type="operand">k</e>
+          <e type="operand">2</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">T</e>
+          <e type="operand">k</e>
+          <e type="operand">3</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">BARRAS</e>
+          <e type="operand">k</e>
+          <e type="operand">3</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">T</e>
+          <e type="operand">k</e>
+          <e type="operand">4</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">Fk</e>
+          <e type="function" args="1">abs</e>
+          <e type="operand">tol</e>
+          <e type="operator" args="2">≤</e>
+          <e type="operand">0</e>
+          <e type="operand">Fk</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">T</e>
+          <e type="operand">k</e>
+          <e type="operand">5</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">Fk</e>
+          <e type="function" args="1">abs</e>
+          <e type="operand">tol</e>
+          <e type="operator" args="2">≤</e>
+          <e type="operand" style="string">FUERZA CERO</e>
+          <e type="operand">Fk</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">&gt;</e>
+          <e type="operand" style="string">TRACCIÓN</e>
+          <e type="operand" style="string">COMPRESIÓN</e>
+          <e type="function" args="3">if</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">6</e>
+          <e type="operand">1</e>
+          <e type="function" args="8">line</e>
+          <e type="function" args="3">for</e>
+          <e type="operand">T</e>
+          <e type="operand">3</e>
+          <e type="operand">1</e>
+          <e type="function" args="5">line</e>
+          <e type="operand" style="string">DETENIDO</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="396" top="6822" width="299" height="23" color="#ffffff" bgColor="#0080c0" fontSize="10">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="color: #ffffff; background-color: #0080c0;">FUERZAS: [Barra, N1, N2, Fuerza (kN), Estado]</p>
+        </content>
+      </text>
+    </region>
+    <region left="396" top="6858" width="264" height="63" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">FUERZAS</e>
+        </input>
+        <result action="numeric">
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="operand">2</e>
+          <e type="operand">5</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand" style="string">COMPRESIÓN</e>
+          <e type="operand">2</e>
+          <e type="operand">2</e>
+          <e type="operand">3</e>
+          <e type="operand">5</e>
+          <e type="operator" args="1">-</e>
+          <e type="operand" style="string">COMPRESIÓN</e>
+          <e type="operand">3</e>
+          <e type="operand">1</e>
+          <e type="operand">3</e>
+          <e type="operand">3</e>
+          <e type="operand" style="string">TRACCIÓN</e>
+          <e type="operand">3</e>
+          <e type="operand">5</e>
+          <e type="function" args="17">mat</e>
+        </result>
+      </math>
+    </region>
+    <region left="27" top="7263" width="201" height="23" color="#000000" fontSize="10">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="font-weight: bold;">6. REACCIONES EN APOYOS</p>
+        </content>
+      </text>
+    </region>
+    <region left="36" top="7299" width="345" height="598" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">REACCIONES</e>
+          <e type="operand">ESTABLE</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">R</e>
+          <e type="operand">r</e>
+          <e type="operand">3</e>
+          <e type="function" args="2">matrix</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">idx</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">i</e>
+          <e type="operand">1</e>
+          <e type="operand">j</e>
+          <e type="function" args="2">range</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i</e>
+          <e type="operand">6</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">idx</e>
+          <e type="operand">idx</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">val</e>
+          <e type="operand">X</e>
+          <e type="operand">m</e>
+          <e type="operand">idx</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">R</e>
+          <e type="operand">idx</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">R</e>
+          <e type="operand">idx</e>
+          <e type="operand">2</e>
+          <e type="function" args="3">el</e>
+          <e type="operand" style="string">Rx</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">R</e>
+          <e type="operand">idx</e>
+          <e type="operand">3</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">val</e>
+          <e type="function" args="1">abs</e>
+          <e type="operand">tol</e>
+          <e type="operator" args="2">≤</e>
+          <e type="operand">0</e>
+          <e type="operand">val</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">5</e>
+          <e type="operand">1</e>
+          <e type="function" args="7">line</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i</e>
+          <e type="operand">7</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">idx</e>
+          <e type="operand">idx</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">val</e>
+          <e type="operand">X</e>
+          <e type="operand">m</e>
+          <e type="operand">idx</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">R</e>
+          <e type="operand">idx</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">R</e>
+          <e type="operand">idx</e>
+          <e type="operand">2</e>
+          <e type="function" args="3">el</e>
+          <e type="operand" style="string">Ry</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">R</e>
+          <e type="operand">idx</e>
+          <e type="operand">3</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">val</e>
+          <e type="function" args="1">abs</e>
+          <e type="operand">tol</e>
+          <e type="operator" args="2">≤</e>
+          <e type="operand">0</e>
+          <e type="operand">val</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">5</e>
+          <e type="operand">1</e>
+          <e type="function" args="7">line</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">2</e>
+          <e type="operand">1</e>
+          <e type="function" args="4">line</e>
+          <e type="function" args="3">for</e>
+          <e type="operand">R</e>
+          <e type="operand">4</e>
+          <e type="operand">1</e>
+          <e type="function" args="6">line</e>
+          <e type="operand" style="string">DETENIDO</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="423" top="7308" width="304" height="23" color="#ffffff" bgColor="#0080c0" fontSize="10">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="color: #ffffff; background-color: #0080c0;">REACCIONES: [Nudo, Dirección, Reacción (kN)]</p>
+        </content>
+      </text>
+    </region>
+    <region left="423" top="7344" width="183" height="63" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">REACCIONES</e>
+        </input>
+        <result action="numeric">
+          <e type="operand">1</e>
+          <e type="operand" style="string">Rx</e>
+          <e type="operand">0</e>
+          <e type="operand">1</e>
+          <e type="operand" style="string">Ry</e>
+          <e type="operand">4</e>
+          <e type="operand">3</e>
+          <e type="operand" style="string">Ry</e>
+          <e type="operand">4</e>
+          <e type="operand">3</e>
+          <e type="operand">3</e>
+          <e type="function" args="11">mat</e>
+        </result>
+      </math>
+    </region>
+    <region left="27" top="7929" width="361" height="23" color="#000000" fontSize="10">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="font-weight: bold;">7. VERIFICACIÓN DE EQUILIBRIO (NODAL Y GLOBAL)</p>
+        </content>
+      </text>
+    </region>
+    <region left="36" top="7965" width="301" height="23" color="#000000" fontSize="10">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="font-weight: bold;">7.1 Equilibrio nodal: máximo residuo |A·X - b|</p>
+        </content>
+      </text>
+    </region>
+    <region left="36" top="8001" width="252" height="225" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">err_eq</e>
+          <e type="operand">ESTABLE</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">RES</e>
+          <e type="operand">A</e>
+          <e type="operand">X</e>
+          <e type="operator" args="2">*</e>
+          <e type="operand">b</e>
+          <e type="operator" args="2">-</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">emax</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">i</e>
+          <e type="operand">1</e>
+          <e type="operand">2</e>
+          <e type="operand">j</e>
+          <e type="operator" args="2">*</e>
+          <e type="bracket">(</e>
+          <e type="function" args="2">range</e>
+          <e type="operand">RES</e>
+          <e type="operand">i</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="function" args="1">abs</e>
+          <e type="operand">emax</e>
+          <e type="operator" args="2">&gt;</e>
+          <e type="operand">emax</e>
+          <e type="operand">RES</e>
+          <e type="operand">i</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="function" args="1">abs</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">line</e>
+          <e type="function" args="3">for</e>
+          <e type="operand">emax</e>
+          <e type="operand">4</e>
+          <e type="operand">1</e>
+          <e type="function" args="6">line</e>
+          <e type="operand" style="string">DETENIDO</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="378" top="8019" width="84" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">err_eq</e>
+        </input>
+        <result action="numeric">
+          <e type="operand">0</e>
+        </result>
+      </math>
+    </region>
+    <region left="36" top="8244" width="414" height="124" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">CHK_EQUIL</e>
+          <e type="operand">ESTABLE</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">err_eq</e>
+          <e type="operand">tol</e>
+          <e type="operator" args="2">≤</e>
+          <e type="operand" style="string">OK: EQUILIBRIO NODAL VERIFICADO</e>
+          <e type="operand" style="string">ERROR: NO CUMPLE EQUILIBRIO NODAL</e>
+          <e type="function" args="3">if</e>
+          <e type="operand" style="string">DETENIDO</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="8379" width="364" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">CHK_EQUIL</e>
+        </input>
+        <result action="numeric">
+          <e type="operand" style="string">OK: EQUILIBRIO NODAL VERIFICADO</e>
+        </result>
+      </math>
+    </region>
+    <region left="36" top="8433" width="404" height="23" color="#000000" fontSize="10">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="font-weight: bold;">7.2 Equilibrio global externo: [ΣFx (kN), ΣFy (kN), ΣMo (kN·m)]</p>
+        </content>
+      </text>
+    </region>
+    <region left="36" top="8469" width="522" height="791" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">EQ_GLOBAL</e>
+          <e type="operand">ESTABLE</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">SFx</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">SFy</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">SMo</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">i</e>
+          <e type="operand">1</e>
+          <e type="operand">j</e>
+          <e type="function" args="2">range</e>
+          <e type="operand">SFx</e>
+          <e type="operand">SFx</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i</e>
+          <e type="operand">4</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">SFy</e>
+          <e type="operand">SFy</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i</e>
+          <e type="operand">5</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">SMo</e>
+          <e type="operand">SMo</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i</e>
+          <e type="operand">2</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i</e>
+          <e type="operand">5</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i</e>
+          <e type="operand">3</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i</e>
+          <e type="operand">4</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">-</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">3</e>
+          <e type="operand">1</e>
+          <e type="function" args="5">line</e>
+          <e type="function" args="3">for</e>
+          <e type="operand">idx</e>
+          <e type="operand">0</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">i</e>
+          <e type="operand">1</e>
+          <e type="operand">j</e>
+          <e type="function" args="2">range</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i</e>
+          <e type="operand">6</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">idx</e>
+          <e type="operand">idx</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">Rx</e>
+          <e type="operand">X</e>
+          <e type="operand">m</e>
+          <e type="operand">idx</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">SFx</e>
+          <e type="operand">SFx</e>
+          <e type="operand">Rx</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">SMo</e>
+          <e type="operand">SMo</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i</e>
+          <e type="operand">3</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">Rx</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">-</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">4</e>
+          <e type="operand">1</e>
+          <e type="function" args="6">line</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i</e>
+          <e type="operand">7</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">idx</e>
+          <e type="operand">idx</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">Ry</e>
+          <e type="operand">X</e>
+          <e type="operand">m</e>
+          <e type="operand">idx</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">SFy</e>
+          <e type="operand">SFy</e>
+          <e type="operand">Ry</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">SMo</e>
+          <e type="operand">SMo</e>
+          <e type="operand">NODOS</e>
+          <e type="operand">i</e>
+          <e type="operand">2</e>
+          <e type="function" args="3">el</e>
+          <e type="operand">Ry</e>
+          <e type="operator" args="2">*</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">4</e>
+          <e type="operand">1</e>
+          <e type="function" args="6">line</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">2</e>
+          <e type="operand">1</e>
+          <e type="function" args="4">line</e>
+          <e type="function" args="3">for</e>
+          <e type="operand">SFx</e>
+          <e type="operand">SFx</e>
+          <e type="function" args="1">abs</e>
+          <e type="operand">tol</e>
+          <e type="operator" args="2">≤</e>
+          <e type="operand">0</e>
+          <e type="operand">SFx</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">SFy</e>
+          <e type="operand">SFy</e>
+          <e type="function" args="1">abs</e>
+          <e type="operand">tol</e>
+          <e type="operator" args="2">≤</e>
+          <e type="operand">0</e>
+          <e type="operand">SFy</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">SMo</e>
+          <e type="operand">SMo</e>
+          <e type="function" args="1">abs</e>
+          <e type="operand">tol</e>
+          <e type="operator" args="2">≤</e>
+          <e type="operand">0</e>
+          <e type="operand">SMo</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+          <e type="operand">SFx</e>
+          <e type="operand">SFy</e>
+          <e type="operand">SMo</e>
+          <e type="function" args="2">augment</e>
+          <e type="function" args="2">augment</e>
+          <e type="operand">10</e>
+          <e type="operand">1</e>
+          <e type="function" args="12">line</e>
+          <e type="operand" style="string">DETENIDO</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="9279" width="197" height="23" color="#ffffff" bgColor="#0080c0" fontSize="10">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="color: #ffffff; background-color: #0080c0;">EQ_GLOBAL: [ΣFx, ΣFy, ΣMo]</p>
+        </content>
+      </text>
+    </region>
+    <region left="36" top="9315" width="151" height="27" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">EQ_GLOBAL</e>
+        </input>
+        <result action="numeric">
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">0</e>
+          <e type="operand">1</e>
+          <e type="operand">3</e>
+          <e type="function" args="5">mat</e>
+        </result>
+      </math>
+    </region>
+    <region left="36" top="9360" width="705" height="141" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">CHK_EQ_GLOBAL</e>
+          <e type="operand">ESTABLE</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">EQ_GLOBAL</e>
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="function" args="1">abs</e>
+          <e type="operand">tol</e>
+          <e type="operator" args="2">≤</e>
+          <e type="bracket">(</e>
+          <e type="operand">EQ_GLOBAL</e>
+          <e type="operand">1</e>
+          <e type="operand">2</e>
+          <e type="function" args="3">el</e>
+          <e type="function" args="1">abs</e>
+          <e type="operand">tol</e>
+          <e type="operator" args="2">≤</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">&amp;</e>
+          <e type="bracket">(</e>
+          <e type="operand">EQ_GLOBAL</e>
+          <e type="operand">1</e>
+          <e type="operand">3</e>
+          <e type="function" args="3">el</e>
+          <e type="function" args="1">abs</e>
+          <e type="operand">tol</e>
+          <e type="operator" args="2">≤</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">&amp;</e>
+          <e type="bracket">(</e>
+          <e type="operand" style="string">OK: EQUILIBRIO GLOBAL VERIFICADO</e>
+          <e type="operand" style="string">ERROR: NO CUMPLE EQUILIBRIO GLOBAL</e>
+          <e type="function" args="3">if</e>
+          <e type="operand" style="string">DETENIDO</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="9513" width="404" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">CHK_EQ_GLOBAL</e>
+        </input>
+        <result action="numeric">
+          <e type="operand" style="string">OK: EQUILIBRIO GLOBAL VERIFICADO</e>
+        </result>
+      </math>
+    </region>
+    <region left="27" top="9558" width="306" height="23" color="#000000" fontSize="10">
+      <text lang="spa" fontFamily="Arial" fontSize="10">
+        <content>
+          <p style="font-weight: bold;">8. DICTAMEN TÉCNICO FINAL DE AUDITORÍA</p>
+        </content>
+      </text>
+    </region>
+    <region left="36" top="9594" width="227" height="124" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">ok_nodal</e>
+          <e type="operand">ESTABLE</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">err_eq</e>
+          <e type="operand">tol</e>
+          <e type="operator" args="2">≤</e>
+          <e type="operand">1</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="9711" width="673" height="141" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">ok_global</e>
+          <e type="operand">ESTABLE</e>
+          <e type="operand">1</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand">EQ_GLOBAL</e>
+          <e type="operand">1</e>
+          <e type="operand">1</e>
+          <e type="function" args="3">el</e>
+          <e type="function" args="1">abs</e>
+          <e type="operand">tol</e>
+          <e type="operator" args="2">≤</e>
+          <e type="bracket">(</e>
+          <e type="operand">EQ_GLOBAL</e>
+          <e type="operand">1</e>
+          <e type="operand">2</e>
+          <e type="function" args="3">el</e>
+          <e type="function" args="1">abs</e>
+          <e type="operand">tol</e>
+          <e type="operator" args="2">≤</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">&amp;</e>
+          <e type="bracket">(</e>
+          <e type="operand">EQ_GLOBAL</e>
+          <e type="operand">1</e>
+          <e type="operand">3</e>
+          <e type="function" args="3">el</e>
+          <e type="function" args="1">abs</e>
+          <e type="operand">tol</e>
+          <e type="operator" args="2">≤</e>
+          <e type="bracket">(</e>
+          <e type="operator" args="2">&amp;</e>
+          <e type="bracket">(</e>
+          <e type="operand">1</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="operand">0</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="9846" width="391" height="24" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">ok_total</e>
+          <e type="operand">VALIDO</e>
+          <e type="operand">ESTABLE</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">ok_nodal</e>
+          <e type="operator" args="2">+</e>
+          <e type="operand">ok_global</e>
+          <e type="operator" args="2">+</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="9882" width="670" height="74" color="#000000" fontSize="10">
+      <math optimize="2">
+        <input>
+          <e type="operand">DICTAMEN</e>
+          <e type="operand">ok_total</e>
+          <e type="operand">4</e>
+          <e type="operator" args="2">≡</e>
+          <e type="operand" style="string">APROBADO: PATRÓN ORO VERIFICADO (GH = 0, ESTABLE Y EN EQUILIBRIO)</e>
+          <e type="operand" style="string">DETENIDO / RECHAZADO: REVISAR VALIDACIONES, ESTABILIDAD O EQUILIBRIO</e>
+          <e type="function" args="3">if</e>
+          <e type="operator" args="2">:</e>
+        </input>
+      </math>
+    </region>
+    <region left="36" top="9963" width="628" height="24" color="#000000" fontSize="10">
+      <math>
+        <input>
+          <e type="operand">DICTAMEN</e>
+        </input>
+        <result action="numeric">
+          <e type="operand" style="string">APROBADO: PATRÓN ORO VERIFICADO (GH = 0, ESTABLE Y EN EQUILIBRIO)</e>
+        </result>
+      </math>
+    </region>
+  </regions>
+</worksheet>
